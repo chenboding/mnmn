@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<meta name=”renderer” content=”webkit” />
+    <meta name="keywords" content="四川,四川省,成都,四川旅游,成都旅游,四川在线,四川卫视,四川新闻,新闻发布会,四川政务,排行榜,发改委,教育,医疗,食品,安全" />
+    <meta name="description" content="四川发布·全媒体新闻发布网站（www.scpublic.cn），全省唯一，全国首创。集信息发布、政务服务、舆情引导三位一体，联动全省各级各部门既有政府信息公开系统、政务微博，囊括了线下和线上两大平台，聚合传统媒体和新兴媒体不同介质，以新媒体手段真正实现全域、全天候、全媒体新闻发布网站。" />
+	<!-- 网站新闻走webtitle字段，如果为空使用title字段-->
+    <script src="/js/print-webtitle.js"></script><!-- 网站新闻走webtitle字段，如果为空使用title字段-->
+	<title>四川发布</title>
+	<link rel="stylesheet" type="text/css" href="/css/base.css">
+	<link rel="stylesheet" type="text/css" href="/css/common.css">
+	<link rel="stylesheet" type="text/css" href="/css/alert.css">
+	<link rel="stylesheet" type="text/css" href="/css/video-js.css">
+	<link rel="stylesheet" href="/css/index.css?v=1.3"/>
+
+	<script src="/js/jquery-3.4.1.min.js"></script>
+	<script src="/js/yxMobileSlider.js"></script>
+	<script src="/js/laypage.js"></script>
+	<script src="/js/core.js"></script>
+	<script src="/ckplayer/ckplayer.js" charset="utf-8"></script>
+	<script src="/videojs/video.min.js" charset="utf-8"></script>
+	<script src="/videojs/videojs-contrib-hls.min.js" charset="utf-8"></script>
+    <script src="../js/jquery.SuperSlide.2.1.3.js"></script>
+    <script src="/js/jquery.dotdotdot.min.js"></script>
+    <script src="/js/jquery.validate.min.js"></script>
+    <script src="/js/messages_zh.js"></script>
+	<link rel="shortcut icon" href="favicon.ico" type="image/vnd.microsoft.icon" />
+	 
+
+	<meta name="MobileOptimized" content="width">
+	<meta name="HandheldFriendly" content="true">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="white">
+	<meta http-equiv="cleartype" content="on">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1">
+</head>
+<!--head标签 js和样式引用 -->
+<body>
+  <!--
+ <img width="1920px"  src="/img/20da/20250303.jpg" style="z-index: -1;position: absolute;left: 50%;margin-left: -960px; margin-bottom: -140px;">
+   
+	<div style="width: 1200px;height: 400px;margin: 0 auto;">
+        	<a href="http://www.scpublic.cn/news/getNewsDatail?id=814187" target="_blank" style="display: block;width: 100%;height: 100%"></a> 
+   	</div>  -->       
+<div class="header" style="background:#ffffff;height:80px;width: 1200px;margin: 0 auto;position: relative;overflow: initial">
+<!-- 弹出框 -->
+<div class="weui_dialog_alert" id="dialog2" style="display: none;">
+    <div class="weui_mask"></div>
+    <div class="weui_dialog">
+        <div class="weui_dialog_hd"><strong class="weui_dialog_title">提示信息</strong></div>
+        <div class="weui_dialog_bd">弹窗内容，告知当前页面信息等</div>
+        <div class="weui_dialog_ft">
+            <a href="javascript:;" class="weui_btn_dialog primary">确定</a>
+        </div>
+    </div>
+</div>
+
+	<div class="container">
+		<p class="lt">
+			<img  src="/img/logo.png" width="150"/>
+		</p>
+		<!-- <p class="inputbox">
+			<input class="search" type="text" id="search_word" value="" placeholder="请输入关键字"/><b class="search_btn" onclick="searchnews()"></b>
+		</p> -->
+		<div class="rt login" style="margin: 0">
+			<a href="javascript:;" class="login_states" id="nologin">登录</a>
+			<a href="javascript:;" class="reg_states" id="registerit">注册</a>
+			<span class="login_suc" id="loginsuc">
+				<span id="loginmobile"></span>欢迎回来！
+				<a href="javascript:;" onclick="loginout()" class="login_out" >退出</a>
+			</span>
+			<div class="login_box t_c">
+				<a href="#" onclick="exitform()"><img  style="position:relative;left:165px;width:28px" src="/img/exit.png"/></a></br>
+				<img  class="mb30" src="/img/logo.png" width="150"/><br>
+				<input type="text" name="mobile" id="mobile" autocomplete="off" value="" placeholder="手机号"><br>
+				<input type=text name="password" id="password" autocomplete="off" onfocus="this.type='password'" placeholder="密码"><br>
+				<div style="position:absolute;">
+					<input type="checkbox" name="rem_login" id="rem_login" checked=true style="position:relative; left:-100px; height:20px;width:20px"><span style="position:relative; left:-90px;font-size:14px;color:#CCCCCC">下次自动登录</span>
+					<input type="button" name="user" class="login_btn" style="position:relative;" onclick="gotologin()" value="登录">
+				</div>
+				<p style="color:red" id="loginerrorinfo"></p>
+				<script type="text/javascript">
+				function gotologin() {
+					window.load = function(){
+						document.getElementById('password').value='';
+					};
+					var mobile=$("#mobile").val();
+					var password=$("#password").val();
+					var rem_login;
+					if($("#rem_login").attr("checked")){
+						rem_login = 1;
+					}
+				 	$.post("/user/login",{mobile:mobile,password:password,rem_login:rem_login},
+					function(data){
+				 		 if(data.errorinfo==null){
+				 			window.location.reload();
+				 		 }else{
+				 			document.getElementById('password').value='';
+				 			$('#loginerrorinfo').text(data.errorinfo);
+				 		 }
+					},"json");
+				}
+				</script>
+			</div>
+
+			<div class="reg_box t_c">
+				<a href="#" onclick="exitform()"><img  style="position:relative;left:165px;width:28px" src="/img/exit.png"/></a></br>
+				<img  class="mb30" src="/img/logo.png" width="150"/><br>
+				<input type="text" name="mobile" id="mobile_reg" value="" placeholder="请输入手机号"><br>
+				<input type="text" name="valiCode" id="valiCode_reg" value="" placeholder="请输入图片上的验证码">
+		 	    <span class="YZM" >
+		            	<a href="javascript:refurbishImgCode()"><img border="0" id="picrandcode"  src="/getvm?sign=1100010000100110001000101110110010000001" width="90" height="30" alt=""></a>
+		        </span>
+				<br>
+				<input type="text" name="code" autocomplete="off" id="code_reg" placeholder="请输入短信验证码"><span class="send_msg" onclick="sendcode()">发送验证码</span><br>
+
+				<input type='text' style="display:none">
+				<input type="password" name="password" autocomplete="off" id="password_reg" placeholder="请输入密码"><br>
+				<input type="password" name="repassword" id="repassword_reg" autocomplete="off" placeholder="请再次输入密码"><br>
+				<input type="checkbox" name="agree" id="agree_reg" onclick="agree()" style="height:20px;width:20px"><a style="font-size:14px;color:#CCCCCC" href="#">已经阅读并同意《四川发布》用户使用协议</a>
+				<input type="button" class="login_btn" style="background:#D1D1D1" disabled="disabled" onclick="gotoreg()" value="完成注册">
+				<p style="color:red;line-height: 50px;" id="regerrorinfo"></p>
+				<script type="text/javascript">
+				function gotoreg() {
+					var mobile=$("#mobile_reg").val();
+					var code=$("#code_reg").val();
+					var agree=$("#agree_reg").attr("checked")=='checked'?1:0;
+					var repassword=$("#repassword_reg").val();
+					var password=$("#password_reg").val();
+				 	$.post("/register",{mobile:mobile,code:code,agree:agree,repassword:repassword,password:password},
+					function(data){
+				 		 if(data.errorinfo==null){
+				 			exitform();
+				 			$("#mobile").val(data.object.mobile);
+							$("#password").val(data.object.userpass);
+				 			showPop("注册成功!",true,function(){
+				 				gotologin();
+				 			})
+				 		 }else{
+				 			$('#regerrorinfo').text(data.errorinfo);
+				 		 }
+					},"json");
+				}
+
+				function sendcode() {
+				if($("#valiCode_reg").val()==null||$("#valiCode_reg").val()==undefined||$("#valiCode_reg").val()==""){
+				    alert("请输入图片验证码！");
+				    return;
+				}
+					$.post("/send/sms",{mobile:$("#mobile_reg").val(),valiCode:$("#valiCode_reg").val()},
+						function(data){
+					 		 if(data.errorinfo!=null){
+					 			$('#regerrorinfo').text(data.errorinfo);
+					 		 }else{
+					 			$(".send_msg").text("已发送")
+								$('.send_msg').css('background','#D1D1D1')
+								$(".send_msg").attr("onclick","");
+					 		 }
+					},"json");
+				}
+
+				function refurbishImgCode() {
+                     var sign="";
+                     for(var i=0;i<40;i++){
+                        sign = sign + Math.round(Math.random());
+                     };
+                   document.getElementById('picrandcode').src ='/getvm?sign='+sign;
+                 }
+
+				//点击接受协议
+				function agree(){
+					if($("#agree_reg").attr("checked")!='checked'){
+						$('.login_btn').css('background','#D1D1D1');
+						$(".login_btn").attr("disabled","disabled");
+					}else{
+						$('.login_btn').css('background','#E40112');
+						$(".login_btn").removeAttr("disabled");
+					}
+				}
+				</script>
+			</div>
+		</div>
+		<p class="rt">
+			<a href="/android" target="_blank"><img src="/img/andriod.png" width="140px"/></a>
+			<a href="/iphone" target="_blank"><img src="/img/iphone.png" width="140px" /></a>
+		</p>
+		<p class="lt" style="font-size:18px;position:absolute;top:34px">主办单位：四川省人民政府新闻办公室 四川省互联网信息办公室</p>
+	</div>
+	<script type="text/javascript">
+	$(function(){
+		var name=getCookie('mobile');
+		if(name!=null&&name!=""&&name.length>10){
+			$("#loginmobile").text(name);
+			$("#loginsuc").show();
+			$("#nologin").hide();
+			$("#registerit").hide();
+		}else{
+			$("#loginsuc").hide();
+			$("#nologin").show();
+			$("#registerit").show();
+		}
+	});
+
+	//退出
+	function loginout() {
+		$.post("/user/logout",{},
+				function(data){
+			 		window.location.reload();
+		},"json");
+	}
+
+	//按名称获取cookie
+	function getCookie(c_name) {
+		if (document.cookie.length > 0) {
+			c_start = document.cookie.indexOf(c_name + "=")
+			if (c_start != -1) {
+				c_start = c_start + c_name.length + 1
+				c_end = document.cookie.indexOf(";", c_start)
+				if (c_end == -1)
+					c_end = document.cookie.length
+				return unescape(document.cookie.substring(c_start, c_end))
+			}
+		}
+		return null
+	}
+	//alert框
+	function showPop(vaules,ishide,callback){
+        $(".weui_dialog_bd").html(vaules);
+        var $dialog = $('#dialog2');
+        $dialog.show();
+        if(ishide){
+            $dialog.find('.weui_btn_dialog').on('click', function () {
+                $dialog.hide();
+                if(callback!=undefined)
+                callback();
+            });
+        }
+    }
+	//关闭登录注册框
+	function exitform() {
+		$(".login_box").hide();
+		$(".reg_box").hide();
+		$(".cover").hide();
+	}
+
+	//搜索新闻
+	function searchnews() {
+		window.location.href="/news/search?keyword="+$("#search_word").val();
+	}
+	function loginBoxShow(){
+		$(".login_box").show();
+		$(".cover").show();
+	}
+	</script>
+</div>
+<div style="clear: both;"></div>
+<div class="header-r-now">
+    <span class="header-r-time"></span>
+    <span class="header-r-week"></span>
+    <iframe allowtransparency="true" frameborder="0" width="180" height="36" scrolling="no" src="//tianqi.2345.com/plugin/widget/index.htm?s=3&z=2&t=0&v=0&d=2&bd=0&k=000000&f=&q=0&e=1&a=1&c=56294&w=180&h=36&align=center"></iframe>
+    <a href="http://weibo.com/sichuantianfu" class="index-wb" target="_blank">
+        <img src="/img/weixin-weibo/weibo-color.png" alt="">
+    </a>
+    <div class="index-wxqr">
+        <img src="/img/weixin-weibo/weixin-color.png" alt="">
+        <div class="index-qr">
+            <span></span>
+			<p>扫描二维码</p>
+			<img src="/img/weixin-weibo/wxQR.png" alt="">
+			<label>关注四川发布</label>
+		</div>
+	</div>
+	<a href="http://appweb.scpublic.cn/news/wx/detail?newsid=73535&time=1506586777413" class="index-administer" target="_blank">自律管理承诺</a>
+<a href="http://www.piyao.org.cn/yybgt/index.htm" class="index-administer" target="_blank">网络谣言曝光台</a>
+</div>
+<!-- 顶部登录 -->
+<div class="nav">
+    <ul>
+        <li id="nav_index"><a href="/news/homePageInitTop">首页</a></li>
+        <li id="nav_allMedia"><a href="/news/getAllMedia">全媒体发布</a></li>
+        <li id="nav_standing"><a href="/news/releaseChannel?sectionid=14">常务会</a></li>
+        <li id="nav_release"><a href="/news/releaseChannel?sectionid=15">发布会</a></li>
+        <li id="nav_department"><a href="/news/provincialDepartment">省直部门</a></li>
+        <li id="nav_city"><a id="city_head" href="/news/cityState">市州</a></li>
+        <li id="nav_plotical"><a href="/news/releaseChannel?sectionid=13">政务</a></li>
+        <li id="nav_people"><a href="/news/releaseChannel?sectionid=106">民生</a></li>
+        <li id="nav_education"><a href="/news/releaseChannel?sectionid=645">教育</a></li>
+        <li id="nav_answers"><a href="/question/getQuestions">咨询应答</a></li>
+                <li id="nav_ranking"><a href="/news/rankingMore">排行榜</a></li>
+    </ul>
+</div><!-- 顶部导航 -->
+<div class="special">
+</div>
+<div class="index-content">
+    <div class="index-headline">
+        <a href="/news/getNewsDatail?id=850319" target=_blank>
+        <h2>            王晓晖在会见我省参加第十五届全国运动会的优秀运动员和教练员、医科保障人员代表时强调：以全运会取得的优异成绩为新起点，在体育强省建设中再创佳绩、再立新功
+</h2>
+            <p></p>
+
+    </a>
+    </div>
+    <div class="index-recommend">
+        <div class="index-re-l">
+                    <h3>
+                        <a href="/news/getNewsDatail?id=850371" target=_blank>            四川公布一批事故隐患内部报告奖励典型案例
+</a>
+                    </h3>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                        <li><a href="/news/getNewsDatail?id=850370" target=_blank><span></span>            国家医保局曝光5起骗取生育保险基金典型案例
+</a></li>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                        <li><a href="/news/getNewsDatail?id=850358" target=_blank><span></span>            关注！四川省高速公路投资人2024年度信用评价结果发布
+</a></li>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                        <li><a href="/news/getNewsDatail?id=850373" target=_blank><span></span>            49家上榜！四川2025年社会组织等级名单正在公示中
+</a></li>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                    <h3>
+                        <a href="/news/getNewsDatail?id=850312" target=_blank>            四川这笔钱已陆续到账！快查查你收到了吗？
+</a>
+                    </h3>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                        <li><a href="/news/getNewsDatail?id=850357" target=_blank><span></span>            暴涨139.72% ！四川成了他们的“冰雪后花园”
+</a></li>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                        <li><a href="/news/getNewsDatail?id=850330" target=_blank><span></span>            国内首条50m³钛铁矿专用浮选线落地凉山 智慧选矿再破局
+</a></li>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                        <li><a href="/news/getNewsDatail?id=850372" target=_blank><span></span>            今年最后一次“超级月亮”，千万别错过！
+</a></li>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                    <h3>
+                        <a href="/news/getNewsDatail?id=850302" target=_blank>            游客注意！进入防火期，四川部分景区已封
+</a>
+                    </h3>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                        <li><a href="/news/getNewsDatail?id=850346" target=_blank><span></span>            骑自行车逆行也会被记录并同步“交管12123”？成都交警回应
+</a></li>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                        <li><a href="/news/getNewsDatail?id=850345" target=_blank><span></span>            8：0横扫克罗地亚！国乒取得成都混团世界杯四连胜
+</a></li>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                        <li><a href="/news/getNewsDatail?id=850344" target=_blank><span></span>            本月成都拟举办7个重要会展活动
+</a></li>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+                <ul>
+                </ul>
+        </div>
+        <div class="focusBox">
+            <ul class="pic">
+                    <li>
+                        <a href="/news/getNewsDatail?id=845364" target="_blank">
+                                <img src="http://appimages.scpublic.cn/news/recomend//2025/10/24/9f0999d9-7166-45c6-8f48-20ed04d1e014.png" onerror="this.onerror=null;this.src='/img/moren750.png'">
+                            <div>
+                                <p>            专题 | 学习贯彻党的二十届四中全会精神
+</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/news/getNewsDatail?id=849579" target="_blank">
+                                <img src="http://appimages.scpublic.cn/news/recomend//2025/11/28/d9bc3f95-2374-4017-bac2-c06f3b4ef98e.png" onerror="this.onerror=null;this.src='/img/moren750.png'">
+                            <div>
+                                <p>            专题 | 学习贯彻省委十二届八次全会精神
+</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/news/getNewsDatail?id=843730" target="_blank">
+                                <img src="http://appimages.scpublic.cn/news/recomend//2025/10/16/061e558d-c069-4a06-92af-34351ec5a85c.png" onerror="this.onerror=null;this.src='/img/moren750.png'">
+                            <div>
+                                <p>            专题 | 行走的发布会
+</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/news/getNewsDatail?id=687595" target="_blank">
+                                <img src="http://appimages.scpublic.cn/news/recomend//2025/7/8/0940e78e-5a42-48c0-aee3-5e3e43cc4da9.jpg" onerror="this.onerror=null;this.src='/img/moren750.png'">
+                            <div>
+                                <p>            四川网上新闻发布厅
+</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/news/getNewsDatail?id=807269" target="_blank">
+                                <img src="http://appimages.scpublic.cn/news/recomend//2025/5/30/2f515980-abf0-4feb-863e-4e850c64d2e5.png" onerror="this.onerror=null;this.src='/img/moren750.png'">
+                            <div>
+                                <p>            专题 | 筑牢长江黄河上游生态屏障 打造美丽中国先行区
+</p>
+                            </div>
+                        </a>
+                    </li>
+            </ul>
+            <div class="hd">
+                <ul>
+                            <li class="on"></li>
+                            <li class=""></li>
+                            <li class=""></li>
+                            <li class=""></li>
+                            <li class=""></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="index-ad">
+        <a href="http://appweb.scpublic.cn/front-end/news-detail/share_special.html?newsid=843730&time=1760590912202" target="_blank">
+        <img src="http://appimages.scpublic.cn//2025/10/16/0d71810b-09c9-4b82-ae5e-8b591264b598.png" alt=""/>
+    </a>
+        <span class="index-delect"><img src="../img/delect.png" alt=""/></span>
+    </div>
+    <div>
+        <div class="index-column">
+            <div>
+                <h1>常务会<a href="/news/releaseChannel?sectionid=14" class="section_modular" target=_blank>更多>></a></h1>
+                    <div>
+                        <a href="/news/getNewsDatail?id=850087" target=_blank>
+                                <img src="http://appimages.scpublic.cn/news/pic1//2025/12/1/c0587bb5-a641-40e5-a06a-f6ad28b86f40.jpg" onerror="this.onerror=null;this.src='/img/moren750.png'" alt=""/>
+                            <h4>            施小琳主持召开省政府常务会议，传达学习习近平总书记重要指示精神，研究贯彻落实省委十二届八次全会精神举措等工作
+</h4>
+                                <p class="index-column-content">施小琳主持召开省政府常务会议</p>
+                            <p class="index-source">
+                            2025-12-01
+                                <span>川观新闻</span>
+                                <!--  <img src="../../img/comment.png" alt=""/> 2294 -->
+                            </p>
+                        </a>
+                    </div>
+                    <div>
+                        <a href="/news/getNewsDatail?id=848210" target=_blank>
+                                <img src="http://appimages.scpublic.cn/news/pic1//2025/11/14/6dd4eb7e-b719-4c3c-b5d6-5cf25a1087ea.jpg" onerror="this.onerror=null;this.src='/img/moren750.png'" alt=""/>
+                            <h4>            施小琳主持召开省政府常务会议，传达学习习近平总书记重要指示精神，研究部署贯彻落实举措和逐步推行免费学前教育等工作
+</h4>
+                                <p class="index-column-content">施小琳主持召开省政府常务会议</p>
+                            <p class="index-source">
+                            2025-11-14
+                                <span>川观新闻</span>
+                                <!--  <img src="../../img/comment.png" alt=""/> 4791 -->
+                            </p>
+                        </a>
+                    </div>
+            </div>
+            <div>
+                <h1>发布会 <a href="/news/releaseChannel?sectionid=15" class="section_modular"  target=_blank>更多>></a></h1>
+                    <div>
+                        <a href="/news/getNewsDatail?id=849500" target=_blank>
+                                <img src="http://appimages.scpublic.cn/news/ori//2025/11/27/f5b5bf8d-93f6-42c4-a9b4-c1b9f934426b.png" onerror="this.onerror=null;this.src='/img/moren750.png'" alt=""/>
+                            <h4>            图文直播 | 省委十二届八次全会新闻发布会
+</h4>
+                                <p class="index-column-content"></p>
+                            <p class="index-source">
+                            2025-11-27
+                                <span>四川发布</span>
+                                <!-- <img src="../../img/comment.png" alt=""/> 10254 -->
+                            </p>
+                        </a>
+                    </div>
+                    <div>
+                        <a href="/news/getNewsDatail?id=849158" target=_blank>
+                                <img src="http://appimages.scpublic.cn/news/ori//2025/11/24/b5a32de5-ff46-4668-bfc9-05c5282981d5.jpg" onerror="this.onerror=null;this.src='/img/moren750.png'" alt=""/>
+                            <h4>            图文直播 | “四川全面推进幸福河湖建设”新闻发布会
+</h4>
+                                <p class="index-column-content"></p>
+                            <p class="index-source">
+                            2025-11-24
+                                <span>四川发布</span>
+                                <!-- <img src="../../img/comment.png" alt=""/> 7210 -->
+                            </p>
+                        </a>
+                    </div>
+            </div>
+            <div>
+                <h1>省直部门<a href="/news/provincialDepartment" class="section_modular"  target=_blank>更多>></a></h1>
+                    <div>
+                        <a href="/news/getNewsDatail?id=850324" target=_blank>
+                                <img src="http://appimages.scpublic.cn/news/pic1//2025/12/3/2bdd23f4-80b9-4219-b8cd-0400511c6934.jpg" onerror="this.onerror=null;this.src='/img/moren750.png'" alt=""/>
+                            <h4>            关于优化调整2025年四川省汽车以旧换新补贴申领资格公证摇号相关规则的公告
+</h4>
+                                <p class="index-column-content">四川省商务厅关于优化调整</p>
+                            <p class="index-source">
+                            2025-12-03
+                                <span>四川商务</span>
+                                <!-- <img src="../../img/comment.png" alt=""/> 1113 -->
+                            </p>
+                        </a>
+                    </div>
+                    <div>
+                        <a href="/news/getNewsDatail?id=850101" target=_blank>
+                                <img src="http://appimages.scpublic.cn/2025/12/1/b7a854c8-bb0f-4d57-8739-6fcc58973bfe.png" onerror="this.onerror=null;this.src='/img/moren750.png'" alt=""/>
+                            <h4>            新收涉企行政复议案件2448件  四川省行政复议机构助力打造一流法治化营商环境
+</h4>
+                                <p class="index-column-content">四川发布客户端消息 今年以来新收涉企行政复议案件2448件，涉及标的金额101亿元，通过行政复议程序为企业挽回经济损失9.56亿元这是记者从司法厅获悉的一组数据。今年，四川省行政复议机构如何助力打造一流法治化营商环境？一起来看。</p>
+                            <p class="index-source">
+                            2025-12-01
+                                <span>四川发布</span>
+                                <!-- <img src="../../img/comment.png" alt=""/> 928 -->
+                            </p>
+                        </a>
+                    </div>
+            </div>
+            <div>
+                <h1>市州<a href="/news/cityState" class="section_modular" id="cityList" target=_blank>更多>></a></h1>
+                    <div>
+                        <a href="/news/getNewsDatail?id=850322" target=_blank>
+                                <img src="http://appimages.scpublic.cn/2025/12/3/53d35126-e48b-4e53-b9fb-7ed7767f2ee0.png" onerror="this.onerror=null;this.src='/img/moren750.png'" alt=""/>
+                            <h4>            四川通江：“粮安”与“共富”双轮驱动，擘画乡村振兴新图景
+</h4>
+                                <p class="index-column-content">四川发布客户端消息 四川省农业农村厅近期将举行“新征程 新乡村”系列主题新闻发布会，围绕 “十四五” 收官和“十五五”开局，介绍各地在推进乡村全面振兴中的经验成效和部署谋划。12月3日，系列发布会首场聚焦通江县，发布会上，通江县相关负责人介绍了通江县近年来农业农村发展的进展和成效。</p>
+                            <p class="index-source">
+                            2025-12-04
+                                <span>四川发布</span>
+                                <!-- <img src="../../img/comment.png" alt=""/> 486 -->
+                            </p>
+                        </a>
+                    </div>
+                    <div>
+                        <a href="/news/getNewsDatail?id=850374" target=_blank>
+                                <img src="http://appimages.scpublic.cn/news/pic1//2025/12/4/99534d26-c454-48d1-82b4-1596aa8ff3ad.jpg" onerror="this.onerror=null;this.src='/img/moren750.png'" alt=""/>
+                            <h4>            网传绵阳市安州区发生山体火灾？谣言！
+</h4>
+                                <p class="index-column-content">谣言：网传绵阳市安州区千佛镇双电村山体火灾？</p>
+                            <p class="index-source">
+                            2025-12-04
+                                <span>四川互联网举报辟谣平台</span>
+                                <!-- <img src="../../img/comment.png" alt=""/> 351 -->
+                            </p>
+                        </a>
+                    </div>
+            </div>
+        </div>
+        <div class="index-con">
+            <ul class="index-con-tab">
+                <!--<li class="index-con-tab-now"><a href="/question/getQuestions" target=_blank>咨询应答</a> <span></span></li>-->
+                <a href="/question/getQuestions" target=_blank><li class="index-con-tab-now">咨询应答<!--<a href="/question/getQuestions" target=_blank>更多>></a>--><!-- <span></span>--></li></a>
+                <!--<li><a href="/news/get-online-investgations" target=_blank>在线调查 </a><span></span></li>-->
+            </ul>
+            <div class="index-consult">
+                    <div>
+                        <div>
+                                <img src="http://appimages.scpublic.cn/u/716/19148/19148_160.png" onerror="this.onerror=null;this.src='/img/user.png'" alt=""/>
+                            <p>四川发布微博网友</p>
+                            <span>2025-11-12</span>
+                        </div>
+                        <p class="index-consult-quiz"><span>汽车以旧换新补贴的摇号总量是多少？</span>
+                        </p>
+                    </div>
+                    <div>
+                        <div>
+                                <img src="http://appimages.scpublic.cn/2021/6/4/6bba3c77-f3a4-40e4-a31c-788bb40ae650.png" onerror="this.onerror=null;this.src='/img/icon_scfb.png'" alt=""/>
+                                <p>四川发布管理员</p>
+                            <label>回复</label>
+                            <span>2025-11-17</span>
+                        </div>
+                            <p class="index-consult-reply"><span></span><label>我省汽车以旧换新补贴摇号中签总量是综合考虑我省相关资金安排、报名情况、政策导向等多方面因素确定的。我省汽车以旧换新补贴摇号中签情况，可以通过四川省商务厅官方网站及 “四川商务” 微信公众号等渠道知悉。</label>
+                                    <a href="javascript:" onclick="unfold(this,'answer',18397)">展开</a>
+                            </p>
+                        <div class="index-line"></div>
+                    </div>
+                    <div>
+                        <div>
+                                <img src="http://appimages.scpublic.cn/u/716/19148/19148_160.png" onerror="this.onerror=null;this.src='/img/user.png'" alt=""/>
+                            <p>四川发布微博网友</p>
+                            <span>2025-11-12</span>
+                        </div>
+                        <p class="index-consult-quiz"><span>四川会推行高速路免费救援吗？
+</span>
+                        </p>
+                    </div>
+                    <div>
+                        <div>
+                                <img src="http://appimages.scpublic.cn/2021/6/4/6bba3c77-f3a4-40e4-a31c-788bb40ae650.png" onerror="this.onerror=null;this.src='/img/icon_scfb.png'" alt=""/>
+                                <p>四川发布管理员</p>
+                            <label>回复</label>
+                            <span>2025-11-17</span>
+                        </div>
+                            <p class="index-consult-reply"><span></span><label>我省高速公路各路段清障救援运营模式多样，统一推行免费救援面临诸多挑战。为提升服务，我们鼓励各高速公路自主实施免费救援，例如成都绕城高速、成绵高速已开展试点。下一步，我们将重点评估这些试点成效，综合研判是否在全省高速公路推广免费救援政策。
+</label>
+                                    <a href="javascript:" onclick="unfold(this,'answer',18396)">展开</a>
+                            </p>
+                        <div class="index-line"></div>
+                    </div>
+                    <div>
+                        <div>
+                                <img src="http://appimages.scpublic.cn/u/716/19148/19148_160.png" onerror="this.onerror=null;this.src='/img/user.png'" alt=""/>
+                            <p>四川发布微博网友</p>
+                            <span>2025-10-27</span>
+                        </div>
+                        <p class="index-consult-quiz"><span>希望四川省取消考研的统一配备文具。
+</span>
+                        </p>
+                    </div>
+                    <div>
+                        <div>
+                                <img src="http://appimages.scpublic.cn/2021/6/4/6bba3c77-f3a4-40e4-a31c-788bb40ae650.png" onerror="this.onerror=null;this.src='/img/icon_scfb.png'" alt=""/>
+                                <p>四川发布管理员</p>
+                            <label>回复</label>
+                            <span>2025-10-29</span>
+                        </div>
+                            <p class="index-consult-reply"><span></span><label>按照教育部考务工作相关规定，全国硕士研究生招生考试中有条件的地区可统一配备考试文具等。多年来，我省按照教育部有关规定采用了统一配备考试文具方式组织考试。我省将进一步把好统一配备文具质量关，完善相关工作预案，对如影响考生作答的文具及时予以更换，确保考生考试顺利。</label>
+                                    <a href="javascript:" onclick="unfold(this,'answer',18395)">展开</a>
+                            </p>
+                        <div class="index-line"></div>
+                    </div>
+                    <div>
+                        <div>
+                                <img src="http://appimages.scpublic.cn/u/716/19148/19148_160.png" onerror="this.onerror=null;this.src='/img/user.png'" alt=""/>
+                            <p>四川发布微博网友</p>
+                            <span>2025-10-27</span>
+                        </div>
+                        <p class="index-consult-quiz"><span>四川禁开3个月慢性病处方了么？
+</span>
+                        </p>
+                    </div>
+                    <div>
+                        <div>
+                                <img src="http://appimages.scpublic.cn/2021/6/4/6bba3c77-f3a4-40e4-a31c-788bb40ae650.png" onerror="this.onerror=null;this.src='/img/icon_scfb.png'" alt=""/>
+                                <p>四川发布管理员</p>
+                            <label>回复</label>
+                            <span>2025-10-29</span>
+                        </div>
+                            <p class="index-consult-reply"><span></span><label>根据《关于印发四川省长期处方管理规范实施细则（试行）的通知》（以下简称《通知》）（川卫医政函〔2022〕94号）规定“慢性病长期处方开具天数不受患者主观影响。开具长期处方时，应当根据患者诊疗需要，在保证医疗质量和医疗安全的情况下，一般在4周内，原则上最长不超过12周。”省医保局未发布政策限制一次性开3个月用药，下一步医保部门将进一步指导定点医疗机构落实《通知》相关要求，根据诊疗需要合理开具处方。</label>
+                                    <a href="javascript:" onclick="unfold(this,'answer',18394)">展开</a>
+                            </p>
+                        <div class="index-line"></div>
+                    </div>
+                    <div>
+                        <div>
+                                <img src="http://appimages.scpublic.cn/u/716/19148/19148_160.png" onerror="this.onerror=null;this.src='/img/user.png'" alt=""/>
+                            <p>四川发布微博网友</p>
+                            <span>2025-10-10</span>
+                        </div>
+                        <p class="index-consult-quiz"><span>在华西公众号挂号线上问诊，但一直没回复，想退挂号费却找不到入口。</span>
+                        </p>
+                    </div>
+                    <div>
+                        <div>
+                                <img src="http://appimages.scpublic.cn/2021/6/4/6bba3c77-f3a4-40e4-a31c-788bb40ae650.png" onerror="this.onerror=null;this.src='/img/icon_scfb.png'" alt=""/>
+                                <p>四川发布管理员</p>
+                            <label>回复</label>
+                            <span>2025-10-14</span>
+                        </div>
+                            <p class="index-consult-reply"><span></span><label>在线门诊是24小时接诊，48小时沟通时效，如果线上门诊医生未及时接诊，患者可在申请问诊10小时后通过华医通APP-我的-我的订单-问诊订单自主申请取消问诊；若患者病情紧急、危重或病情变化等，建议其及时前往线下门诊、急诊就诊。</label>
+                                    <a href="javascript:" onclick="unfold(this,'answer',18393)">展开</a>
+                            </p>
+                        <div class="index-line"></div>
+                    </div>
+                    <div>
+                        <div>
+                                <img src="http://appimages.scpublic.cn/u/716/19148/19148_160.png" onerror="this.onerror=null;this.src='/img/user.png'" alt=""/>
+                            <p>四川发布微博网友</p>
+                            <span>2025-10-10</span>
+                        </div>
+                        <p class="index-consult-quiz"><span>您好，我想咨询对于已经取得高校教师资格证的老师（合同制），如果想离职不再继续教学工作，高校教师资格证会失效或者作废吗？</span>
+                        </p>
+                    </div>
+                    <div>
+                        <div>
+                                <img src="http://appimages.scpublic.cn/2021/6/4/6bba3c77-f3a4-40e4-a31c-788bb40ae650.png" onerror="this.onerror=null;this.src='/img/icon_scfb.png'" alt=""/>
+                                <p>四川发布管理员</p>
+                            <label>回复</label>
+                            <span>2025-10-14</span>
+                        </div>
+                            <p class="index-consult-reply"><span></span><label>您好！教师资格证书取得后，除因违法犯罪被丧失或撤销教师资格的情况以外，终身有效。离职后不再继续教学工作不影响教师资格证书效力。</label>
+                                    <a href="javascript:" onclick="unfold(this,'answer',18392)">展开</a>
+                            </p>
+                        <div class="index-line"></div>
+                    </div>
+                    <div>
+                        <div>
+                                <img src="http://appimages.scpublic.cn/u/716/19148/19148_160.png" onerror="this.onerror=null;this.src='/img/user.png'" alt=""/>
+                            <p>四川发布微博网友</p>
+                            <span>2025-09-17</span>
+                        </div>
+                        <p class="index-consult-quiz"><span>生育津贴支付期限与产假期限一致吗？</span>
+                        </p>
+                    </div>
+                    <div>
+                        <div>
+                                <img src="http://appimages.scpublic.cn/2021/6/4/6bba3c77-f3a4-40e4-a31c-788bb40ae650.png" onerror="this.onerror=null;this.src='/img/icon_scfb.png'" alt=""/>
+                                <p>四川发布管理员</p>
+                            <label>回复</label>
+                            <span>2025-09-18</span>
+                        </div>
+                            <p class="index-consult-reply"><span></span><label>国家统一规范并制定完善生育保险生育津贴支付政策，对生育津贴支付政策作出统一要求。按照《中华人民共和国社会保险法》，生育津贴支付期限一般与产假期限相一致。我省生育保险制度实行市级统筹，前期，各市（州）在法律法规允许的范围内，在基金可持续运行的前提下，根据本地实际确定生育津贴发放天数。</label>
+                                    <a href="javascript:" onclick="unfold(this,'answer',18390)">展开</a>
+                            </p>
+                        <div class="index-line"></div>
+                    </div>
+                    <div>
+                        <div>
+                                <img src="http://appimages.scpublic.cn/u/716/19148/19148_160.png" onerror="this.onerror=null;this.src='/img/user.png'" alt=""/>
+                            <p>四川发布微博网友</p>
+                            <span>2025-09-17</span>
+                        </div>
+                        <p class="index-consult-quiz"><span>外卖员还需要办理健康证吗？
+</span>
+                        </p>
+                    </div>
+                    <div>
+                        <div>
+                                <img src="http://appimages.scpublic.cn/2021/6/4/6bba3c77-f3a4-40e4-a31c-788bb40ae650.png" onerror="this.onerror=null;this.src='/img/icon_scfb.png'" alt=""/>
+                                <p>四川发布管理员</p>
+                            <label>回复</label>
+                            <span>2025-09-18</span>
+                        </div>
+                            <p class="index-consult-reply"><span></span><label>四川省卫生健康委官网2024年10月21日发布“从业人员预防性体检常见问题问答”中明确，外卖送餐人员不属于直接接触入口食品的人员，不属于需要办理从业人员预防性体检合格证的群体。</label>
+                                    <a href="javascript:" onclick="unfold(this,'answer',18389)">展开</a>
+                            </p>
+                        <div class="index-line"></div>
+                    </div>
+                    <div>
+                        <div>
+                                <img src="http://appimages.scpublic.cn/u/716/19148/19148_160.png" onerror="this.onerror=null;this.src='/img/user.png'" alt=""/>
+                            <p>四川发布微博网友</p>
+                            <span>2025-08-26</span>
+                        </div>
+                        <p class="index-consult-quiz"><span>多人口家庭能否增加水电气阶梯额度？
+</span>
+                        </p>
+                    </div>
+                    <div>
+                        <div>
+                                <img src="http://appimages.scpublic.cn/2021/6/4/6bba3c77-f3a4-40e4-a31c-788bb40ae650.png" onerror="this.onerror=null;this.src='/img/icon_scfb.png'" alt=""/>
+                                <p>四川发布管理员</p>
+                            <label>回复</label>
+                            <span>2025-09-01</span>
+                        </div>
+                            <p class="index-consult-reply"><span></span><label>2012年起我省建立实施居民用水用电用气阶梯价格制度，实行低谷电价政策及“一户多人口”电价政策。即将实施的《四川省城镇供水价格管理实施细则》进一步明确多人口家庭可向供水企业申请适当增加其一、二阶梯水量额度。</label>
+                                    <a href="javascript:" onclick="unfold(this,'answer',18386)">展开</a>
+                            </p>
+                        <div class="index-line"></div>
+                    </div>
+                    <div>
+                        <div>
+                                <img src="http://appimages.scpublic.cn/u/716/19148/19148_160.png" onerror="this.onerror=null;this.src='/img/user.png'" alt=""/>
+                            <p>四川发布微博网友</p>
+                            <span>2025-08-26</span>
+                        </div>
+                        <p class="index-consult-quiz"><span>厦蓉高速纳黔段无隧道部分限速80km/h，有望提速优化吗？</span>
+                        </p>
+                    </div>
+                    <div>
+                        <div>
+                                <img src="http://appimages.scpublic.cn/2021/6/4/6bba3c77-f3a4-40e4-a31c-788bb40ae650.png" onerror="this.onerror=null;this.src='/img/icon_scfb.png'" alt=""/>
+                                <p>四川发布管理员</p>
+                            <label>回复</label>
+                            <span>2025-09-01</span>
+                        </div>
+                            <p class="index-consult-reply"><span></span><label>目前，调整工作已进入施工阶段，预计将于2025年9月30日前完成。调整完成后，限速变化段落将减少23%。同时，为保障安全通行，隧道及1处长陡下坡路段采用限速80km/h。</label>
+                                    <a href="javascript:" onclick="unfold(this,'answer',18385)">展开</a>
+                            </p>
+                        <div class="index-line"></div>
+                    </div>
+                <p class="index-con-more"><a href="/question/getQuestions" target="_blank">查看更多</a></p>
+            </div>  <!--<div class="index-consult"> end-->
+ <!--<div class="index-survey" end-->
+
+        </div>
+    </div>
+    <div class="index-ranking">
+        <h1><span>综合排行榜</span></h1>
+        <div>
+            <h2>发布数量排行榜<a href="/news/rankingMore">更多>></a></h2>
+            <p class="index-ranking-num">数量</p>
+            <ul class="index-ranking-select">
+                <li class="index-ranking-now" onmouseover="dateSwitch(this,0,'publishRanking')">本日</li>
+                <li onmouseover="dateSwitch(this,1,'publishRanking')">本周</li>
+                <li onmouseover="dateSwitch(this,2,'publishRanking')">本月</li>
+            </ul>
+            <ul class="index-ranking-now" id="publishRanking">
+                
+            </ul>
+        </div>
+        <div>
+            <h2>互动排行榜<a href="/news/rankingMore">更多>></a></h2>
+            <p class="index-ranking-num">数量</p>
+            <ul class="index-ranking-select">
+                <li class="index-ranking-now" onmouseover="dateSwitch(this,0,'interactionRanking')">本日</li>
+                <li onmouseover="dateSwitch(this,1,'interactionRanking')">本周</li>
+                <li onmouseover="dateSwitch(this,2,'interactionRanking')">本月</li>
+            </ul>
+            <ul class="index-ranking-now" id="interactionRanking">
+                
+            </ul>
+        </div>
+        <div class="index-ranking-last">
+            <h2>热点新闻排行榜<a href="/news/rankingMore">更多>></a></h2>
+            <ul class="index-ranking-select">
+                <li class="index-ranking-now" onmouseover="dateSwitch(this,0,'hotspotRanking')">本日</li>
+                <li onmouseover="dateSwitch(this,1,'hotspotRanking')">本周</li>
+                <li onmouseover="dateSwitch(this,2,'hotspotRanking')">本月</li>
+                <li onmouseover="dateSwitch(this,3,'hotspotRanking')">本年</li>
+            </ul>
+            <ul class="index-ranking-now" id="hotspotRanking">
+                
+            </ul>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+	//var apiUrl="http://222.73.81.5:6085";
+//    var apiUrl="http://127.0.0.1:8083";
+    var apiUrl="https://appservices.3xmt.com";
+	var publishRankingUrl = apiUrl+'/section/publishRanking'; 
+	var interactionRankingUrl = apiUrl+'/news/interactionRanking'; 
+	var hotspotRankingUrl = apiUrl+'/news/hotspotRanking'; 
+	var publish = new Array(3);
+	var interaction= new Array(3);
+	var hotspot= new Array(4);
+	var dataSet = [publish,interaction,hotspot];
+	$(document).ready(function(){		
+		//发布排行榜
+		 $.ajax({
+			type : "POST",
+			async : true,
+			url :publishRankingUrl, 
+			data:{time:'123',sign:'10350E2567EF9B0F4B856AC9620C3FD6',limit:10},
+			success:function(data){
+				 var parent = $("#publishRanking");	
+				 if(data.success){
+					 var obj = data.object; 
+					 publish[0] = obj.dayRanking;
+					 publish[1] = obj.weekRanking;
+					 publish[2] = obj.monthRanking;
+                     publish = dealPublish(publish);
+                     dataSet[0] = publish;
+					 var list = publish[0];
+					 var html = '';
+					 $.each(list,function(index,section){
+						  html +='<li><a href="javascript:"><span>'+(index+1)+'.</span>'+section.name+'</a><label>'+section.newsNumber+'</label></li>';
+					 });
+					 parent.append(html);
+				 }
+			},
+			error:function(XMLHttpRequest, textStatus, errorThrown){
+				
+			}
+		}); 		
+		//互动排行榜
+		$.ajax({
+			type : "POST",
+			async : true,
+			url :interactionRankingUrl, 
+			cache : false,
+			data:{time:'123',sign:'10350E2567EF9B0F4B856AC9620C3FD6',limit:10},
+			success:function(data){
+				var parent = $("#interactionRanking");
+				 if(data.success){
+					 var obj = data.object;
+					 interaction[0] = obj.dayRanking;
+					 interaction[1] = obj.weekRanking;
+					 interaction[2] = obj.monthRanking;
+                     interaction = removeScfbDept(interaction); //去掉四川发布部门
+                     dataSet[1] = interaction //去掉四川发布部门
+					 var list = interaction[0];
+					 var html = '';
+					 $.each(list,function(index,depart){
+						  html +='<li><a href="javascript:"><span>'+(index+1)+'.</span>'+depart.departName+'</a><label>'+depart.interactionCount+'</label></li>';
+					 });
+					 parent.append(html);
+				 }
+			}
+		});
+		//热点排行榜
+		 $.ajax({
+			type : "POST",
+			async : true,
+			url :hotspotRankingUrl, 
+			
+			data:{time:'123',sign:'10350E2567EF9B0F4B856AC9620C3FD6',limit:10},
+			success:function(data){
+				var parent = $("#hotspotRanking");
+				 if(data.success){
+					 var obj = data.object;  
+					 hotspot[0] = obj.dayRanking;
+					 hotspot[1] = obj.weekRanking;
+					 hotspot[2] = obj.monthRanking;
+					 hotspot[3] = obj.yearRanking;
+					 var list = obj.dayRanking;
+					 var html = '';
+					 $.each(list,function(index,news){
+						  html +='<li><a href="/news/getNewsDatail?id='+news.id+'" target=_blank><span>'+(index+1)+'.</span>'+printWebtitle(news)+'</a><label></label></li>';
+					 });
+					 parent.append(html);
+				 }
+			}
+		});
+	});
+	dateSwitch =function (obj,date,id){
+		var nodes=obj.parentNode.childNodes;
+		for(var i=0;i<nodes.length;i++){
+			nodes[i].className='';
+		}
+		obj.className='index-ranking-now';
+		var listElement = $("#"+id);
+		var html = '';
+		if('publishRanking' == id){
+			var data = dataSet[0];
+			var list = data[date];
+			$.each(list,function(index,section){
+				html +='<li><a href="javascript:"><span>'+(index+1)+'.</span>'+section.name+'</a><label>'+section.newsNumber+'</label></li>';
+			});
+		}else if('interactionRanking' == id){
+			var data = dataSet[1];
+			var list = data[date];
+			$.each(list,function(index,depart){
+				html +='<li><a href="javascript:"><span>'+(index+1)+'.</span>'+depart.departName+'</a><label>'+depart.interactionCount+'</label></li>';
+			});
+		}else if('hotspotRanking' == id){
+			var data = dataSet[2];
+			var list = data[date];
+			$.each(list,function(index,news){
+				html +='<li><a href="/news/getNewsDatail?id='+news.id+'" target=_blank><span>'+(index+1)+'.</span>'+printWebtitle(news)+'</a><label></label></li>';
+			});
+		}
+		listElement.empty();
+		listElement.append(html);
+	}
+</script>
+<div class="link">
+      <div class="link-con">
+        <div class="link-l">
+            <p>友情链接</p>
+        </div>
+        <ul class="link-r">
+            <li><a href="http://www.people.com.cn/" target="_blank">人民网</a></li>
+            <li><a href="http://www.xinhuanet.com/" target="_blank">新华网</a></li>
+            <li><a href="http://www.china.com.cn/" target="_blank">中国网</a></li>
+            <li><a href="http://www.cctv.com/" target="_blank">央视网</a></li>
+            <li><a href="http://www.sc.gov.cn/" target="_blank">四川省人民政府</a></li>
+            <li><a href="http://www.newssc.org/" target="_blank">四川新闻网</a></li>
+            <li><a href="http://www.cnxibu.com/" target="_blank">中国西部网</a></li>
+        </ul>
+    </div>
+</div>
+<div class="footer">
+    <div class="foot">
+        <p>主办单位：四川省人民政府新闻办公室 四川省互联网信息办公室</p>
+        <p>平台建设及技术支持：四川新闻网传媒集团</p>
+        <p>四川发布版权所有 <a target="_blank" href="http://beian.miit.gov.cn"  style="color: #fff">蜀ICP备12007028号-2</a> <a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=51019002001677" style="margin-left: 8px;display:inline-block;text-decoration:none;height:20px;line-height:20px;">
+            <img src="/img/icp/icp-icon.png" style="float: left;vertical-align: bottom;height: 17px;"/>
+            <span style="color: #fff">川公网安备 51019002001677号</span>
+        </a>
+<span style="color: #fff"><a target="_blank" href="https://www.scpublic.cn/images/img/f455f980129cf3bc306369a876c4555.jpg"  style="color: #fff">    互联网新闻信息服务许可证51120170002</span> </a>
+</p>
+
+    </div>
+</div>
+<div class="code code-l">
+    <!--<a href="javascript:">×</a>-->
+    <div>
+        <h4>关闭</h4>
+        <span>
+            <img src="/img/android3.png" alt="">
+        </span>
+        <p>-四川发布安卓版-</p>
+    </div>
+    <div>
+        <span>
+            <img src="/img/iPhone3.png" alt="">
+        </span>
+        <p>-四川发布IOS版-</p>
+    </div>
+</div>
+    <script src="../js/index.js"></script>
+    <script type="text/javascript">
+        jQuery(".focusBox").slide({mainCell:".pic",effect:"leftLoop", autoPlay:true});
+        jQuery(".all-media").slide({ titCell:".tab>li", mainCell:".media-banner",effect:"fade"});
+        $(".index-consult-reply label").dotdotdot();
+        $(".index-consult-quiz span").dotdotdot();
+        $(".index-column-content").dotdotdot();
+        $(".index-survey-con").dotdotdot();
+        $(".nav li").removeClass("nav-now");
+        $("#nav_index").addClass("nav-now");
+        //咨询问答及在线调查切换 ===暂时隐藏
+        /*$(".index-con-tab li").on("mouseover",function () {
+            $(this).addClass("index-con-tab-now").siblings().removeClass("index-con-tab-now");
+            if($(this).index()==0){
+                $(".index-survey").css("display","none");
+                $(".index-consult").css("display","block");
+                $(".index-consult").scrollTop(0);
+                i=0;
+            }else {
+                $(".index-consult").css("display","none");
+                $(".index-survey").css("display","block");
+                $(".index-survey").scrollTop(0);
+                i=0;
+            }
+        });*/
+        //咨询问答自动播放
+        //    $(".index-con-tab li").on("mouseover",function () {
+        //        $(this).addClass("index-con-tab-now").siblings().removeClass("index-con-tab-now");
+        //        if($(this).index()==0){
+        //            $(".index-survey").css("display","none");
+        //            $(".index-consult").css("display","block");
+        //            clearInterval(gundong);
+        //            $(".index-consult").scrollTop(0);
+        //            i=0;
+        //            roll($(".index-consult"));
+        //        }else {
+        //            $(".index-consult").css("display","none");
+        //            $(".index-survey").css("display","block");
+        //            $(".index-survey").scrollTop(0);
+        //            i=0;
+        //            clearInterval(gundong);
+        //            roll($(".index-survey"));
+        //        }
+        //    });
+        var i=0;
+        function roll(obj) {
+            function  slide() {
+                i++;
+                obj.scrollTop(i)
+            }
+            gundong = setInterval(slide,50);
+            obj.on("mouseover",function () {
+                clearInterval(gundong);
+            });
+            obj.mouseout(function () {
+                i=obj.scrollTop();
+                clearInterval(gundong);
+                gundong = setInterval(slide,50);
+            })
+        }
+        roll($(".index-consult"));
+        //其他
+        function unfold(obj,type,id){
+            $.ajax({
+                type:"POST",
+                url:"/question/getQuestionContent",
+                data:{'id':id},
+                success:function(data){
+                    var content = '';
+                    if(type=='question'){
+                        content = data.object.detail;
+                        $(obj.parentNode).html("<label style='max-height:inherit;'>"+content+"</label><a herf='javascript:;' onclick='shrink(this,\""+type+"\","+data.object.id+")'>收起</a>");
+                    }else{
+                        content = data.object.replaycontent;
+                        $(obj.parentNode).html("<span></span><label style='max-height:inherit;'>"+content+"</label><a herf='javascript:;' onclick='shrink(this,\""+type+"\","+data.object.id+")'>收起</a>");
+                    }
+                }
+            });
+        }
+        //展开在线调查摘要内容
+        function unfold_investage(obj,id){
+            $.ajax({
+                type:"POST",
+                url:"/news/get-news",
+                data:{'id':id},
+                success:function(data){
+                    var content = '';
+                    content = data.summary;
+                    $(obj.parentNode).html("<label style='max-height:inherit;'>"+content+"</label><a herf='javascript:;' onclick='shrink_investgate(this,"+data.id+")'>收起</a>");
+                }
+            });
+        }
+        //显示更多报纸
+        $(".tab>li").on("mouseover",function(){
+            $(this).children(".tab-second").css("display","block")
+        });
+        //切换报纸图片
+        switchPic = function(obj,imgurl,sign,linkurl){
+            $(obj).addClass("tab-now").siblings().removeClass("tab-now");
+            $(".media-banner li:nth-of-type("+(sign-0+1)+") img").attr("src",imgurl);
+            if(linkurl != null && linkurl.length>0){
+                $(".media-banner li:nth-of-type("+(sign-0+1)+") a").attr("href",linkurl);
+            }
+        }
+        //隐藏更多报纸
+        $(".tab>li").on("mouseout",function(){
+            $(this).children(".tab-second").css("display","none")
+        });
+        function shrink(obj,type,id) {
+            if(type=='question'){
+                $(obj.parentNode).children("label").css("max-height","104px").dotdotdot();
+            }else{
+                $(obj.parentNode).children("label").css("max-height","84px").dotdotdot();
+            }
+            $(obj.parentNode).children("a").replaceWith("<a herf='javascript:;' onclick='unfold(this,\""+type+"\","+id+")'>展开</a>");
+        }
+        //收起在线调查新闻
+        function shrink_investgate(obj,id) {
+            $(obj.parentNode).children("label").css("max-height","84px").dotdotdot();
+            $(obj.parentNode).children("a").replaceWith("<a herf='javascript:;' onclick='unfold_investage(this, "+id+")'>展开</a>");
+        }
+    </script>
+
+    <script type="text/javascript">
+        //控制用户自定义二维码展示或隐藏
+        var showOrHide = 0;
+        $(".code").each(function(){
+            if(1 == showOrHide){
+                $(this).hide();
+            }
+            if(0 == showOrHide){
+                $(this).show();
+            }
+        });
+
+    </script>
+</body>
+</html>
